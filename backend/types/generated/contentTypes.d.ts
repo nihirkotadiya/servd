@@ -542,20 +542,20 @@ export interface ApiRecipeRecipe extends Struct.CollectionTypeSchema {
         'moroccan',
         'brazilian',
         'caribbean',
-        'middle-eastern',
+        'middle - eastern',
         'british',
         'german',
         'portuguese',
         'other',
       ]
     >;
-    description: Schema.Attribute.RichText;
+    description: Schema.Attribute.Blocks;
     imageUrl: Schema.Attribute.String;
     ingredients: Schema.Attribute.JSON & Schema.Attribute.Required;
     instructions: Schema.Attribute.JSON & Schema.Attribute.Required;
     isPublic: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<true>;
+      Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1070,7 +1070,7 @@ export interface PluginUsersPermissionsUser
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    clerkId: Schema.Attribute.String &
+    clerkid: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1113,9 +1113,7 @@ export interface PluginUsersPermissionsUser
       'oneToMany',
       'api::saved-recipe.saved-recipe'
     >;
-    subscriptionTier: Schema.Attribute.Enumeration<['free', 'pro']> &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'free'>;
+    subscriptionTier: Schema.Attribute.Enumeration<['free', 'pro']>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
